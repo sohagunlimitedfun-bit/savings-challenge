@@ -1,0 +1,14 @@
+প্রজেক্ট ফাইলের তালিকা
+
+01-README.md
+02-PROJECT-FILES.txt
+app/build.gradle
+app/src/main/AndroidManifest.xml
+app/src/main/assets/index.html
+app/src/main/java/com/noapara/savings365/MainActivity.java
+build.gradle
+settings.gradle
+gradle.properties
+.github/workflows/build-apk.yml
+
+গুরুত্বপূর্ণ: Android build-এর জন্য উপরের ফাইলগুলোর নাম ও ফোল্ডার কাঠামো অপরিবর্তিত রাখুন।
