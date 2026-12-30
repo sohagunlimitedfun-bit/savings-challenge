@@ -1,10 +1,10 @@
-365 Savings Challenge - HTML package
+Android launcher icon files for 365 Days Savings Challenge
 
-Main app file: index.html
+1. Upload the five mipmap-* folders into:
+   app/src/main/res/
 
-How to use:
-1. Extract this ZIP.
-2. Open index.html in a modern browser (Chrome recommended).
-3. Your progress is stored locally in the browser on that device.
+2. In app/src/main/AndroidManifest.xml, add these attributes inside <application>:
+   android:icon="@mipmap/ic_launcher"
+   android:roundIcon="@mipmap/ic_launcher_round"
 
-Note: This ZIP contains the HTML app, not an Android APK or a complete Android Studio project.
+Keep the existing android:label, theme, and activity settings unchanged.
