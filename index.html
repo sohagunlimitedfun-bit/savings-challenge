@@ -1,113 +1,604 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#123b78">
 <title>৩৬৫ দিনের সঞ্চয় চ্যালেঞ্জ</title>
-<style>
-:root{--navy:#123b78;--blue:#2463b5;--green:#16a36a;--bg:#f3f6fb;--ink:#17243a;--muted:#66758b;--line:#e3eaf3}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink)}
-header{background:linear-gradient(135deg,#123b78,#2873c9);color:white;padding:22px 16px 26px;border-radius:0 0 24px 24px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:980px;margin:auto}
-.brand{font-weight:800;font-size:18px}.lang{border:1px solid #ffffff70;background:#ffffff1c;color:white;border-radius:10px;padding:9px}
-.hero{max-width:980px;margin:18px auto 0;display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative;isolation:isolate}
-.hero::after{content:"";position:absolute;z-index:-1;right:-10px;top:50%;width:190px;height:190px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 50% 50%,#a9d7ff66 0 22%,#69b5ff42 23% 38%,#b7dfff20 39% 58%,transparent 70%);filter:blur(1px);animation:bankAura 5s ease-in-out infinite}
-.hero::before{content:"";position:absolute;z-index:-1;right:42px;top:50%;width:132px;height:132px;transform:translateY(-50%);border:1px solid #d8ecff70;border-radius:50%;box-shadow:0 0 22px #a9d7ff45,inset 0 0 18px #a9d7ff25;animation:bankOrbit 12s linear infinite}
-@keyframes bankAura{0%,100%{opacity:.55;scale:.88}50%{opacity:1;scale:1.12}}
-@keyframes bankOrbit{from{rotate:0deg}to{rotate:360deg}}
-.bank{position:relative;z-index:1;animation:bankFloat 3.6s ease-in-out infinite;transition:width .25s ease,filter .25s ease}
-to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes bankFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.coin-flight{position:absolute;z-index:4;right:47px;top:50%;font-size:24px;line-height:1;pointer-events:none;animation:coinDrop 1.05s cubic-bezier(.22,.75,.3,1) forwards;filter:drop-shadow(0 2px 4px #6b4a0066)}
-@keyframes coinDrop{0%{opacity:0;transform:translate(34px,-95px) scale(.55) rotate(-25deg)}15%{opacity:1}70%{opacity:1;transform:translate(-5px,5px) scale(1.05) rotate(12deg)}88%{opacity:1;transform:translate(-5px,15px) scale(.7)}100%{opacity:0;transform:translate(-5px,18px) scale(.35)}}
-.bank.coin-glow{filter:drop-shadow(0 0 9px #ffe17a) drop-shadow(0 0 18px #ffd34d);animation:bankShine .8s ease-in-out}
-@keyframes bankShine{0%,100%{filter:drop-shadow(0 5px 8px #09234c55)}35%,65%{filter:drop-shadow(0 0 12px #ffe17a) drop-shadow(0 0 24px #ffd34d)}}
-.celebrate{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:22px;background:#071a36d9;backdrop-filter:blur(5px)}
-.celebrate.show{display:flex}
-.celebrate-card{position:relative;z-index:2;width:min(440px,100%);text-align:center;background:linear-gradient(145deg,#fff,#f2f8ff);border:2px solid #ffe08a;border-radius:24px;padding:28px 20px;box-shadow:0 18px 60px #0005;animation:congratsIn .55s cubic-bezier(.2,.8,.2,1)}
-@keyframes congratsIn{0%{opacity:0;transform:translateY(25px) scale(.82)}100%{opacity:1;transform:translateY(0) scale(1)}}
-.celebrate-card .trophy{font-size:52px}.celebrate-card h2{font-size:clamp(25px,7vw,34px);color:#174b91;margin:8px 0}.celebrate-card p{color:#43536a;line-height:1.6;margin:8px 0 18px}
-.firework{position:fixed;z-index:1;width:7px;height:7px;border-radius:50%;pointer-events:none;animation:fireworkBurst 1.35s ease-out forwards}
-@keyframes fireworkBurst{0%{opacity:1;transform:translate(0,0) scale(.4)}80%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.05)}}
 
-h1{font-size:clamp(23px,5vw,34px);margin:0 0 7px}.sub{opacity:.9;font-size:14px}
-.bank{width:116px;min-width:92px;filter:drop-shadow(0 5px 8px #09234c55)}
+<style>
+:root{
+--navy:#123b78;--blue:#2463b5;--green:#16a36a;
+--bg:#f3f6fb;--ink:#17243a;--muted:#66758b;--line:#e3eaf3
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--bg);
+font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;
+color:var(--ink)
+}
+header{
+background:linear-gradient(135deg,#123b78,#2873c9);
+color:white;padding:22px 16px 26px;
+border-radius:0 0 24px 24px
+}
+.top{
+display:flex;justify-content:space-between;align-items:center;
+gap:12px;max-width:980px;margin:auto
+}
+.brand{font-weight:800;font-size:18px}
+.lang{
+border:1px solid #ffffff70;background:#ffffff1c;
+color:white;border-radius:10px;padding:9px
+}
+.lang option{color:#17243a;background:white}
+.hero{
+max-width:980px;margin:18px auto 0;display:flex;
+align-items:center;justify-content:space-between;
+gap:18px;position:relative;isolation:isolate
+}
+.hero::after{
+content:"";position:absolute;z-index:-1;right:-10px;top:50%;
+width:190px;height:190px;transform:translateY(-50%);
+border-radius:50%;
+background:radial-gradient(circle,#a9d7ff66 0 22%,#69b5ff42 23% 38%,#b7dfff20 39% 58%,transparent 70%);
+animation:bankAura 5s ease-in-out infinite
+}
+.hero::before{
+content:"";position:absolute;z-index:-1;right:42px;top:50%;
+width:132px;height:132px;transform:translateY(-50%);
+border:1px solid #d8ecff70;border-radius:50%;
+box-shadow:0 0 22px #a9d7ff45,inset 0 0 18px #a9d7ff25;
+animation:bankOrbit 12s linear infinite
+}
+@keyframes bankAura{
+0%,100%{opacity:.55;scale:.88}
+50%{opacity:1;scale:1.12}
+}
+@keyframes bankOrbit{from{rotate:0deg}to{rotate:360deg}}
+.bank{
+position:relative;z-index:1;width:116px;min-width:92px;
+filter:drop-shadow(0 5px 8px #09234c55);
+animation:bankFloat 3.6s ease-in-out infinite
+}
+@keyframes bankFloat{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-7px)}
+}
+.coin-flight{
+position:absolute;z-index:4;right:47px;top:50%;
+font-size:24px;pointer-events:none;
+animation:coinDrop 1.05s ease forwards
+}
+@keyframes coinDrop{
+0%{opacity:0;transform:translate(34px,-95px) scale(.55)}
+15%{opacity:1}
+70%{opacity:1;transform:translate(-5px,5px) scale(1.05)}
+100%{opacity:0;transform:translate(-5px,18px) scale(.35)}
+}
+.bank.coin-glow{
+filter:drop-shadow(0 0 9px #ffe17a) drop-shadow(0 0 18px #ffd34d)
+}
+h1{font-size:clamp(23px,5vw,34px);margin:0 0 7px}
+.sub{opacity:.9;font-size:14px}
 main{max-width:980px;margin:-12px auto 30px;padding:0 14px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.card{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 4px 14px #16365b0b}
-.k{font-size:12px;color:var(--muted)}.v{font-weight:800;font-size:20px;margin-top:4px}
-.progress{height:9px;background:#e8eef6;border-radius:20px;overflow:hidden;margin-top:12px}.bar{height:100%;background:linear-gradient(90deg,#17a66d,#61c995);width:0}
+.card{
+background:white;border:1px solid var(--line);
+border-radius:15px;padding:14px;box-shadow:0 4px 14px #16365b0b
+}
+.k{font-size:12px;color:var(--muted)}
+.v{font-weight:800;font-size:20px;margin-top:4px}
+.progress{
+height:9px;background:#e8eef6;border-radius:20px;
+overflow:hidden;margin-top:12px
+}
+.bar{
+height:100%;background:linear-gradient(90deg,#17a66d,#61c995);
+width:0;transition:width .55s ease
+}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}
-button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--blue);color:white;transition:transform .16s ease,box-shadow .2s ease,background .2s ease}
+button{
+border:0;border-radius:10px;padding:10px 14px;
+font-weight:700;cursor:pointer;background:var(--blue);
+color:white;transition:transform .16s ease
+}
 button:active{transform:scale(.94)}
+button.secondary{
+background:white;color:var(--navy);border:1px solid var(--line)
+}
+button.danger{background:#fff0f0;color:#b42318}
 .actions button{box-shadow:0 4px 10px #123b7822}
-.actions button:hover{transform:translateY(-2px);box-shadow:0 7px 16px #123b7830}
-.cell{transition:background .22s ease,border-color .22s ease,color .22s ease,transform .18s ease,box-shadow .2s ease}
-.cell:active{transform:scale(.88)}
-.cell.done{animation:savePop .32s ease-out;box-shadow:0 2px 7px #16a36a25}
-@keyframes savePop{0%{transform:scale(.78)}65%{transform:scale(1.1)}100%{transform:scale(1)}}
-@keyframes numberGlow{0%{text-shadow:0 0 0 transparent}45%{text-shadow:0 0 12px #16a36a66}100%{text-shadow:0 0 0 transparent}}
-.v.changed{animation:numberGlow .55s ease}
-.bar{transition:width .55s cubic-bezier(.2,.8,.2,1)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-button.secondary{background:white;color:var(--navy);border:1px solid var(--line)}button.danger{background:#fff0f0;color:#b42318}
-.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:15px;margin:13px 0}
-.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-h2{font-size:18px;margin:0}.hint{font-size:12px;color:var(--muted);margin-top:5px}
-.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:14px}
-.cell{aspect-ratio:1;border:1px solid #dce5ef;border-radius:9px;background:#f8fafd;color:#263b58;font-size:12px;font-weight:700;padding:0}
-.cell.done{background:#dff7eb;border-color:#8ad8b3;color:#087443}.cell:focus-visible{outline:3px solid #7ab4ff}
-.instructions{line-height:1.75;color:#43536a;font-size:14px}.instructions ol{padding-left:22px;margin:8px 0}
+.panel{
+background:white;border:1px solid var(--line);
+border-radius:16px;padding:15px;margin:13px 0
+}
+.panelhead{
+display:flex;justify-content:space-between;
+align-items:center;gap:10px;flex-wrap:wrap
+}
+h2{font-size:18px;margin:0}
+.hint{font-size:12px;color:var(--muted);margin-top:5px}
+.grid{
+display:grid;grid-template-columns:repeat(10,minmax(0,1fr));
+gap:6px;margin-top:14px
+}
+.cell{
+aspect-ratio:1;border:1px solid #dce5ef;border-radius:9px;
+background:#f8fafd;color:#263b58;font-size:12px;
+font-weight:700;padding:0;
+transition:background .22s,border-color .22s,transform .18s
+}
+.cell.done{
+background:#dff7eb;border-color:#8ad8b3;color:#087443
+}
+.cell:focus-visible{outline:3px solid #7ab4ff}
+.instructions{line-height:1.75;color:#43536a;font-size:14px}
+.instructions ol{padding-left:22px;margin:8px 0}
 footer{text-align:center;color:#738096;font-size:12px;padding:10px}
-@media(max-width:560px){.cards{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.cell{font-size:11px}.hero{align-items:flex-start}.bank{width:88px}}
-@media print{.celebrate{display:none!important}.hero::before,.hero::after{display:none}body{background:white}header{border-radius:0;padding:12px;color:#123b78;background:white;border-bottom:2px solid #123b78}.sub,.lang,.actions,.instructions-panel,.hint{display:none!important}main{margin:8px auto;padding:0}.cards{display:none}.panel{border:0;padding:0}.grid{grid-template-columns:repeat(15,1fr);gap:4px}.cell{aspect-ratio:1;border:1px solid #777;border-radius:3px;color:#111;background:white!important;font-size:9px}.cell.done{background:#dff7eb!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}h1{font-size:20px}}
-</style></head>
+.celebrate{
+position:fixed;inset:0;z-index:50;display:none;
+align-items:center;justify-content:center;padding:22px;
+background:#071a36d9;backdrop-filter:blur(5px)
+}
+.celebrate.show{display:flex}
+.celebrate-card{
+width:min(440px,100%);text-align:center;
+background:linear-gradient(145deg,#fff,#f2f8ff);
+border:2px solid #ffe08a;border-radius:24px;
+padding:28px 20px;box-shadow:0 18px 60px #0005
+}
+.trophy{font-size:52px}
+.celebrate-card h2{font-size:30px;color:#174b91;margin:8px 0}
+.celebrate-card p{color:#43536a;line-height:1.6}
+.firework{
+position:fixed;z-index:51;width:7px;height:7px;
+border-radius:50%;pointer-events:none;
+animation:fireworkBurst 1.35s ease-out forwards
+}
+@keyframes fireworkBurst{
+0%{opacity:1;transform:translate(0,0) scale(.4)}
+100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.05)}
+}
+@media(max-width:560px){
+.cards{grid-template-columns:1fr 1fr}
+.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.cell{font-size:11px}
+.hero{align-items:flex-start}
+.bank{width:88px}
+}
+@media print{
+.celebrate,.hero::before,.hero::after{display:none!important}
+body{background:white}
+header{
+border-radius:0;padding:12px;color:#123b78;
+background:white;border-bottom:2px solid #123b78
+}
+.sub,.lang,.actions,.instructions-panel,.hint{display:none!important}
+main{margin:8px auto;padding:0}
+.cards{display:none}
+.panel{border:0;padding:0}
+.grid{grid-template-columns:repeat(15,1fr);gap:4px}
+.cell{
+aspect-ratio:1;border:1px solid #777;border-radius:3px;
+color:#111;background:white!important;font-size:9px
+}
+.cell.done{
+background:#dff7eb!important;
+-webkit-print-color-adjust:exact;print-color-adjust:exact
+}
+h1{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
 <body>
-<header><div class="top"><div class="brand" id="brand">৩৬৫ দিনের সঞ্চয় চ্যালেঞ্জ</div><select class="lang" id="language" aria-label="Language"><option value="bn">বাংলা</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="ur">اردو</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></div>
-<div class="hero"><div><h1 id="title">প্রতিদিন একটু একটু করে, লক্ষ্য পূরণ করুন</h1><div class="sub" id="subtitle">১ থেকে ৩৬৫—যেকোনো ক্রমে ঘর পূরণ করুন</div></div>
-<svg class="bank" viewBox="0 0 160 130" role="img" aria-label="Bank building"><path d="M8 43 80 8l72 35Z" fill="#dceaff"/><path d="M18 48h124v8H18z" fill="#fff"/><path d="M25 59h110v57H25z" fill="#eaf2ff"/><path d="M34 63h13v45H34zm27 0h13v45H61zm27 0h13v45H88zm27 0h13v45h-13z" fill="#5f94d4"/><path d="M18 112h124v9H18z" fill="#fff"/><path d="M72 85h16v27H72z" fill="#123b78"/><text x="80" y="35" text-anchor="middle" font-size="12" font-weight="bold" fill="#123b78">BANK</text></svg></div></header>
+<header>
+<div class="top">
+<div class="brand" id="brand">৩৬৫ দিনের সঞ্চয় চ্যালেঞ্জ</div>
+<select class="lang" id="language" aria-label="Language">
+<option value="bn">বাংলা</option>
+<option value="en">English</option>
+<option value="hi">हिन्दी</option>
+<option value="ar">العربية</option>
+<option value="ur">اردو</option>
+<option value="es">Español</option>
+<option value="fr">Français</option>
+<option value="de">Deutsch</option>
+<option value="zh">中文</option>
+<option value="ja">日本語</option>
+<option value="ko">한국어</option>
+</select>
+</div>
+
+<div class="hero">
+<div>
+<h1 id="title">প্রতিদিন একটু একটু করে, লক্ষ্য পূরণ করুন</h1>
+<div class="sub" id="subtitle">১ থেকে ৩৬৫—যেকোনো ক্রমে ঘর পূরণ করুন</div>
+</div>
+<svg class="bank" viewBox="0 0 160 130" role="img" aria-label="Bank building">
+<path d="M8 43 80 8l72 35Z" fill="#dceaff"/>
+<path d="M18 48h124v8H18z" fill="#fff"/>
+<path d="M25 59h110v57H25z" fill="#eaf2ff"/>
+<path d="M34 63h13v45H34zm27 0h13v45H61zm27 0h13v45H88zm27 0h13v45h-13z" fill="#5f94d4"/>
+<path d="M18 112h124v9H18z" fill="#fff"/>
+<path d="M72 85h16v27H72z" fill="#123b78"/>
+<text x="80" y="35" text-anchor="middle" font-size="12" font-weight="bold" fill="#123b78">BANK</text>
+</svg>
+</div>
+</header>
+
 <main>
 <section class="cards">
-<div class="card"><div class="k" id="kSaved">মোট সঞ্চয়</div><div class="v" id="saved">৳০</div></div>
-<div class="card"><div class="k" id="kBoxes">পূরণ করা ঘর</div><div class="v" id="boxes">০ / ৩৬৫</div></div>
-<div class="card"><div class="k" id="kGoal">লক্ষ্যমাত্রা</div><div class="v">৳৬৬,৭৯৫</div></div>
-</section><div class="progress"><div class="bar" id="bar"></div></div>
-<div class="actions"><button id="print">প্রিন্ট / PDF</button><button class="secondary" id="how">নিয়ম দেখুন</button><button class="danger" id="reset">সব রিসেট</button></div>
-<section class="panel"><div class="panelhead"><div><h2 id="gridTitle">আপনার সঞ্চয় ঘর</h2><div class="hint" id="gridHint">যে পরিমাণ জমা করবেন, সেই নম্বরের ঘরে চাপ দিন। আবার চাপ দিলে চিহ্ন উঠে যাবে।</div></div><strong id="percent">০%</strong></div><div class="grid" id="grid"></div></section>
-<section class="panel instructions-panel" id="instructions"><h2 id="rulesTitle">কীভাবে খেলবেন</h2><div class="instructions" id="rules"><ol><li>১ থেকে ৩৬৫ পর্যন্ত প্রতিটি নম্বর একটি সঞ্চয়ের অঙ্ক।</li><li>যেমন, ২৫ নম্বর ঘর পূরণ করলে ৳২৫ জমা হয়েছে বলে চিহ্ন দিন।</li><li>দিনের ক্রম জরুরি নয়—সুবিধামতো যেকোনো ঘর পূরণ করতে পারবেন।</li><li>প্রতিটি ঘর একবারই পূরণ করুন। সব ঘর পূরণ হলে মোট হবে ৳৬৬,৭৯৫।</li></ol>আপনার অগ্রগতি এই ফোনেই সংরক্ষিত থাকবে।</div></section>
-<footer id="foot">অফলাইনে কাজ করে • তথ্য এই ডিভাইসেই সংরক্ষিত</footer>
-</main>
-<div class="celebrate" id="celebrate" role="dialog" aria-modal="true" aria-labelledby="congratsTitle">
-  <div class="celebrate-card">
-    <div class="trophy">🏆</div>
-    <h2 id="congratsTitle">CONGRATULATIONS!</h2>
-    <p id="congratsMessage">অভিনন্দন! আপনার ৩৬৫ দিনের সঞ্চয় চ্যালেঞ্জ সম্পন্ন হয়েছে।</p>
-    <strong id="congratsTotal">৳৬৬,৭৯৫</strong><br><br>
-    <button type="button" id="closeCelebrate">চমৎকার!</button>
-  </div>
+<div class="card">
+<div class="k" id="kSaved">মোট সঞ্চয়</div>
+<div class="v" id="saved">৳০</div>
 </div>
+<div class="card">
+<div class="k" id="kBoxes">পূরণ করা ঘর</div>
+<div class="v" id="boxes">০ / ৩৬৫</div>
+</div>
+<div class="card">
+<div class="k" id="kGoal">লক্ষ্যমাত্রা</div>
+<div class="v">৳৬৬,৭৯৫</div>
+</div>
+</section>
+
+<div class="progress"><div class="bar" id="bar"></div></div>
+
+<div class="actions">
+<button id="print">প্রিন্ট / PDF</button>
+<button class="secondary" id="how">নিয়ম দেখুন</button>
+<button class="danger" id="reset">সব রিসেট</button>
+</div>
+
+<section class="panel">
+<div class="panelhead">
+<div>
+<h2 id="gridTitle">আপনার সঞ্চয় ঘর</h2>
+<div class="hint" id="gridHint">
+যে পরিমাণ জমা করবেন, সেই নম্বরের ঘরে চাপ দিন।
+আবার চাপ দিলে চিহ্ন উঠে যাবে।
+</div>
+</div>
+<strong id="percent">০%</strong>
+</div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section class="panel instructions-panel" id="instructions">
+<h2 id="rulesTitle">কীভাবে খেলবেন</h2>
+<div class="instructions" id="rules">
+<ol>
+<li>১ থেকে ৩৬৫ পর্যন্ত প্রতিটি নম্বর একটি সঞ্চয়ের অঙ্ক।</li>
+<li>যেমন, ২৫ নম্বর ঘর পূরণ করলে ৳২৫ জমা হয়েছে বলে চিহ্ন দিন।</li>
+<li>দিনের ক্রম জরুরি নয়—সুবিধামতো যেকোনো ঘর পূরণ করতে পারবেন।</li>
+<li>প্রতিটি ঘর একবারই পূরণ করুন। সব ঘর পূরণ হলে মোট হবে ৳৬৬,৭৯৫।</li>
+</ol>
+আপনার অগ্রগতি এই ফোনেই সংরক্ষিত থাকবে।
+</div>
+</section>
+
+<footer id="foot">
+অফলাইনে কাজ করে • তথ্য এই ডিভাইসেই সংরক্ষিত
+</footer>
+</main>
+
+<div class="celebrate" id="celebrate" role="dialog" aria-modal="true">
+<div class="celebrate-card">
+<div class="trophy">🏆</div>
+<h2 id="congratsTitle">অভিনন্দন!</h2>
+<p id="congratsMessage">আপনার ৩৬৫ দিনের সঞ্চয় চ্যালেঞ্জ সম্পন্ন হয়েছে।</p>
+<strong id="congratsTotal">৳৬৬,৭৯৫</strong>
+<br><br>
+<button type="button" id="closeCelebrate">চমৎকার!</button>
+</div>
+</div>
+
 <script>
+"use strict";
+
 const words={
-bn:{brand:"৩৬৫ দিনের সঞ্চয় চ্যালেঞ্জ",title:"প্রতিদিন একটু একটু করে, লক্ষ্য পূরণ করুন",subtitle:"১ থেকে ৩৬৫—যেকোনো ক্রমে ঘর পূরণ করুন",saved:"মোট সঞ্চয়",boxes:"পূরণ করা ঘর",goal:"লক্ষ্যমাত্রা",grid:"আপনার সঞ্চয় ঘর",hint:"যে পরিমাণ জমা করবেন, সেই নম্বরের ঘরে চাপ দিন। আবার চাপ দিলে চিহ্ন উঠে যাবে।",print:"প্রিন্ট / PDF",how:"নিয়ম দেখুন",reset:"সব রিসেট",rulesTitle:"কীভাবে খেলবেন",foot:"অফলাইনে কাজ করে • তথ্য এই ডিভাইসেই সংরক্ষিত",confirm:"সব সঞ্চয়ের চিহ্ন মুছে ফেলবেন?",marked:"ঘরটি পূরণ হিসেবে চিহ্নিত হয়েছে",unmarked:"চিহ্ন সরানো হয়েছে",removeConfirm:"এই ঘরের সঞ্চয়ের চিহ্নটি মুছে ফেলতে চান?"},
-en:{brand:"365-Day Savings Challenge",title:"Save a little at a time. Reach your goal.",subtitle:"Choose any box from 1 to 365",saved:"Total saved",boxes:"Boxes completed",goal:"Target",grid:"Your savings boxes",hint:"Tap a number after saving that amount. Tap again to undo.",print:"Print / PDF",how:"How to play",reset:"Reset all",rulesTitle:"How it works",foot:"Works offline • Data stays on this device",confirm:"Clear all completed boxes?",marked:"Box marked complete",unmarked:"Mark removed",removeConfirm:"Remove the saved mark from this box?"},
-hi:{brand:"365-दिन बचत चुनौती",title:"थोड़ा-थोड़ा बचाएँ, लक्ष्य पूरा करें",subtitle:"1 से 365 तक कोई भी बॉक्स चुनें",saved:"कुल बचत",boxes:"पूरे बॉक्स",goal:"लक्ष्य",grid:"आपके बचत बॉक्स",hint:"राशि बचाने के बाद उसी नंबर पर टैप करें।",print:"प्रिंट / PDF",how:"नियम देखें",reset:"सब रीसेट",rulesTitle:"कैसे खेलें",foot:"ऑफ़लाइन काम करता है • डेटा इसी डिवाइस पर",confirm:"सभी निशान हटाएँ?",marked:"बॉक्स पूरा चिह्नित",unmarked:"निशान हटाया"},
-ar:{brand:"تحدي الادخار لمدة 365 يوماً",title:"ادخر قليلاً كل مرة وحقق هدفك",subtitle:"اختر أي مربع من 1 إلى 365",saved:"إجمالي المدخرات",boxes:"المربعات المكتملة",goal:"الهدف",grid:"مربعات الادخار",hint:"اضغط على الرقم بعد ادخار المبلغ.",print:"طباعة / PDF",how:"عرض التعليمات",reset:"إعادة ضبط",rulesTitle:"طريقة اللعب",foot:"يعمل دون اتصال • البيانات محفوظة على هذا الجهاز",confirm:"مسح جميع العلامات؟",marked:"تم تحديد المربع",unmarked:"تمت إزالة العلامة"},
-ur:{brand:"365 دن کی بچت چیلنج",title:"تھوڑا تھوڑا بچائیں، ہدف پورا کریں",subtitle:"1 سے 365 تک کوئی بھی خانہ منتخب کریں",saved:"کل بچت",boxes:"مکمل خانے",goal:"ہدف",grid:"آپ کے بچت خانے",hint:"رقم بچانے کے بعد اسی نمبر پر دبائیں۔",print:"پرنٹ / PDF",how:"ہدایات",reset:"سب ری سیٹ",rulesTitle:"طریقہ",foot:"آف لائن کام کرتا ہے • ڈیٹا اسی ڈیوائس پر محفوظ ہے",confirm:"تمام نشان مٹا دیں؟",marked:"خانہ مکمل نشان زد",unmarked:"نشان ہٹا دیا گیا"}
+bn:{
+brand:"৩৬৫ দিনের সঞ্চয় চ্যালেঞ্জ",
+title:"প্রতিদিন একটু একটু করে, লক্ষ্য পূরণ করুন",
+subtitle:"১ থেকে ৩৬৫—যেকোনো ক্রমে ঘর পূরণ করুন",
+saved:"মোট সঞ্চয়",boxes:"পূরণ করা ঘর",goal:"লক্ষ্যমাত্রা",
+grid:"আপনার সঞ্চয় ঘর",
+hint:"যে পরিমাণ জমা করবেন, সেই নম্বরের ঘরে চাপ দিন। আবার চাপ দিলে চিহ্ন উঠে যাবে।",
+print:"প্রিন্ট / PDF",how:"নিয়ম দেখুন",reset:"সব রিসেট",
+rulesTitle:"কীভাবে খেলবেন",
+foot:"অফলাইনে কাজ করে • তথ্য এই ডিভাইসেই সংরক্ষিত",
+confirm:"সব সঞ্চয়ের চিহ্ন মুছে ফেলবেন?",
+removeConfirm:"এই ঘরের সঞ্চয়ের চিহ্নটি মুছে ফেলতে চান?"
+},
+en:{
+brand:"365-Day Savings Challenge",
+title:"Save a little at a time. Reach your goal.",
+subtitle:"Choose any box from 1 to 365",
+saved:"Total saved",boxes:"Boxes completed",goal:"Target",
+grid:"Your savings boxes",
+hint:"Tap a number after saving that amount. Tap again to undo.",
+print:"Print / PDF",how:"How to play",reset:"Reset all",
+rulesTitle:"How it works",
+foot:"Works offline • Data stays on this device",
+confirm:"Clear all completed boxes?",
+removeConfirm:"Remove the saved mark from this box?"
+},
+hi:{
+brand:"365-दिन बचत चुनौती",
+title:"थोड़ा-थोड़ा बचाएँ, लक्ष्य पूरा करें",
+subtitle:"1 से 365 तक कोई भी बॉक्स चुनें",
+saved:"कुल बचत",boxes:"पूरे बॉक्स",goal:"लक्ष्य",
+grid:"आपके बचत बॉक्स",
+hint:"राशि बचाने के बाद उसी नंबर पर टैप करें।",
+print:"प्रिंट / PDF",how:"नियम देखें",reset:"सब रीसेट",
+rulesTitle:"कैसे खेलें",foot:"ऑफ़लाइन काम करता है",
+confirm:"सभी निशान हटाएँ?",
+removeConfirm:"इस बॉक्स का निशान हटाएँ?"
+},
+ar:{
+brand:"تحدي الادخار لمدة 365 يوماً",
+title:"ادخر قليلاً كل مرة وحقق هدفك",
+subtitle:"اختر أي مربع من 1 إلى 365",
+saved:"إجمالي المدخرات",boxes:"المربعات المكتملة",goal:"الهدف",
+grid:"مربعات الادخار",hint:"اضغط على الرقم بعد ادخار المبلغ.",
+print:"طباعة / PDF",how:"عرض التعليمات",reset:"إعادة ضبط",
+rulesTitle:"طريقة اللعب",foot:"يعمل دون اتصال",
+confirm:"مسح جميع العلامات؟",
+removeConfirm:"هل تريد إزالة علامة هذا المربع؟"
+},
+ur:{
+brand:"365 دن کی بچت چیلنج",
+title:"تھوڑا تھوڑا بچائیں، ہدف پورا کریں",
+subtitle:"1 سے 365 تک کوئی بھی خانہ منتخب کریں",
+saved:"کل بچت",boxes:"مکمل خانے",goal:"ہدف",
+grid:"آپ کے بچت خانے",hint:"رقم بچانے کے بعد اسی نمبر پر دبائیں۔",
+print:"پرنٹ / PDF",how:"ہدایات",reset:"سب ری سیٹ",
+rulesTitle:"طریقہ",foot:"آف لائن کام کرتا ہے",
+confirm:"تمام نشان مٹا دیں؟",
+removeConfirm:"کیا اس خانے کا نشان ہٹانا چاہتے ہیں؟"
+}
 };
-const generic={es:["Ahorro total","Casillas completadas","Meta","Tus casillas de ahorro","Toca el número después de ahorrar esa cantidad.","Imprimir / PDF","Cómo funciona","Reiniciar todo","Cómo jugar","Funciona sin conexión • Datos guardados en este dispositivo"],fr:["Total épargné","Cases terminées","Objectif","Vos cases d’épargne","Touchez le numéro après avoir économisé ce montant.","Imprimer / PDF","Comment jouer","Tout réinitialiser","Comment jouer","Fonctionne hors ligne • Données sur cet appareil"],de:["Gespart insgesamt","Fertige Felder","Ziel","Deine Sparfelder","Tippe auf die Zahl, nachdem du den Betrag gespart hast.","Drucken / PDF","So geht’s","Alles zurücksetzen","Spielanleitung","Funktioniert offline • Daten bleiben auf diesem Gerät"],zh:["累计储蓄","已完成格子","目标","储蓄格子","存下对应金额后点击数字。","打印 / PDF","玩法说明","全部重置","玩法","离线可用 • 数据保存在此设备"],ja:["貯金合計","完了したマス","目標","貯金マス","金額を貯めたら番号をタップします。","印刷 / PDF","遊び方","すべてリセット","遊び方","オフライン対応 • データは端末内に保存"],ko:["총 저축액","완료한 칸","목표","저축 칸","해당 금액을 저축한 뒤 번호를 누르세요.","인쇄 / PDF","방법 보기","모두 초기화","진행 방법","오프라인 작동 • 데이터는 기기에 저장"]};
-let done=new Set(JSON.parse(localStorage.getItem("save365_done")||"[]"));
-const $=id=>document.getElementById(id);const fmt=n=>new Intl.NumberFormat(lang==="bn"?"bn-BD":lang==="ar"?"ar":"en-US").format(n);
+
+const generic={
+es:["Ahorro total","Casillas completadas","Meta","Tus casillas de ahorro","Toca el número después de ahorrar esa cantidad.","Imprimir / PDF","Cómo funciona","Reiniciar todo","Cómo jugar","Funciona sin conexión • Datos guardados en este dispositivo"],
+fr:["Total épargné","Cases terminées","Objectif","Vos cases d’épargne","Touchez le numéro après avoir économisé ce montant.","Imprimer / PDF","Comment jouer","Tout réinitialiser","Comment jouer","Fonctionne hors ligne • Données sur cet appareil"],
+de:["Gespart insgesamt","Fertige Felder","Ziel","Deine Sparfelder","Tippe auf die Zahl, nachdem du den Betrag gespart hast.","Drucken / PDF","So geht’s","Alles zurücksetzen","Spielanleitung","Funktioniert offline • Daten bleiben auf diesem Gerät"],
+zh:["累计储蓄","已完成格子","目标","储蓄格子","存下对应金额后点击数字。","打印 / PDF","玩法说明","全部重置","玩法","离线可用 • 数据保存在此设备"],
+ja:["貯金合計","完了したマス","目標","貯金マス","金額を貯めたら番号をタップします。","印刷 / PDF","遊び方","すべてリセット","遊び方","オフライン対応 • データは端末内に保存"],
+ko:["총 저축액","완료한 칸","목표","저축 칸","해당 금액을 저축한 뒤 번호를 누르세요.","인쇄 / PDF","방법 보기","모두 초기화","진행 방법","오프라인 작동 • 데이터는 기기에 저장"]
+};
+
+const celebrationText={
+bn:["অভিনন্দন! আপনার ৩৬৫ দিনের সঞ্চয় চ্যালেঞ্জ সম্পন্ন হয়েছে।","চমৎকার!"],
+en:["Congratulations! You completed the 365-day savings challenge.","Awesome!"],
+hi:["बधाई हो! आपने 365-दिन की बचत चुनौती पूरी कर ली है।","शानदार!"],
+ar:["تهانينا! لقد أكملت تحدي الادخار لمدة 365 يوماً.","رائع!"],
+ur:["مبارک ہو! آپ نے 365 دن کا بچت چیلنج مکمل کر لیا ہے۔","زبردست!"],
+es:["¡Felicidades! Has completado el reto de ahorro de 365 días.","¡Genial!"],
+fr:["Félicitations ! Vous avez terminé le défi d’épargne de 365 jours.","Super !"],
+de:["Glückwunsch! Du hast die 365-Tage-Sparchallenge abgeschlossen.","Toll!"],
+zh:["恭喜！你已完成365天储蓄挑战。","太棒了！"],
+ja:["おめでとうございます！365日貯金チャレンジを達成しました。","すばらしい！"],
+ko:["축하합니다! 365일 저축 챌린지를 완료했습니다.","멋져요!"]
+};
+
+const $=id=>document.getElementById(id);
+
 let lang=localStorage.getItem("save365_lang")||"bn";
-function t(){let w=words[lang];if(!w){let g=generic[lang]||generic.en;w={...words.en,saved:g[0],boxes:g[1],goal:g[2],grid:g[3],hint:g[4],print:g[5],how:g[6],reset:g[7],rulesTitle:g[8],foot:g[9]};}
-$("brand").textContent=w.brand;$("title").textContent=w.title;$("subtitle").textContent=w.subtitle;$("kSaved").textContent=w.saved;$("kBoxes").textContent=w.boxes;$("kGoal").textContent=w.goal;$("gridTitle").textContent=w.grid;$("gridHint").textContent=w.hint;$("print").textContent=w.print;$("how").textContent=w.how;$("reset").textContent=w.reset;$("rulesTitle").textContent=w.rulesTitle;$("foot").textContent=w.foot;$("congratsTitle").textContent=lang==="bn"?"অভিনন্দন!":"CONGRATULATIONS!";document.documentElement.dir=["ar","ur"].includes(lang)?"rtl":"ltr";render();}
-function render(){let total=[...done].reduce((a,b)=>a+b,0);$("saved").textContent="৳"+fmt(total);$("saved").classList.remove("changed");void $("saved").offsetWidth;$("saved").classList.add("changed");$("boxes").textContent=fmt(done.size)+" / "+fmt(365);$("bar").style.width=(done.size/365*100)+"%";$("percent").textContent=fmt(Math.round(done.size/365*100))+"%";let grid=$("grid");grid.innerHTML="";for(let n=1;n<=365;n++){let b=document.createElement("button");b.className="cell"+(done.has(n)?" done":"");b.textContent=n;b.setAttribute("aria-label",n+(done.has(n)?" completed":""));b.onclick=()=>{if(done.has(n)){if(confirm((words[lang]||words.en).removeConfirm||"Remove this mark?")){done.delete(n);localStorage.setItem("save365_done",JSON.stringify([...done]));render();}return;}done.add(n);localStorage.setItem("save365_done",JSON.stringify([...done]));render();coinDrop();if(done.size===365){setTimeout(showCelebration,650);}};grid.appendChild(b);}}
-function coinDrop(){let hero=document.querySelector(".hero");let coin=document.createElement("span");coin.className="coin-flight";coin.textContent="🪙";hero.appendChild(coin);let bank=document.querySelector(".bank");bank.classList.remove("coin-glow");void bank.offsetWidth;bank.classList.add("coin-glow");setTimeout(()=>coin.remove(),1150);setTimeout(()=>bank.classList.remove("coin-glow"),900);}
-const celebrationText={bn:["অভিনন্দন! আপনার ৩৬৫ দিনের সঞ্চয় চ্যালেঞ্জ সম্পন্ন হয়েছে।","চমৎকার!"],en:["Congratulations! You completed the 365-day savings challenge.","Awesome!"],hi:["बधाई हो! आपने 365-दिन की बचत चुनौती पूरी कर ली है।","शानदार!"],ar:["تهانينا! لقد أكملت تحدي الادخار لمدة 365 يوماً.","رائع!"],ur:["مبارک ہو! آپ نے 365 دن کا بچت چیلنج مکمل کر لیا ہے۔","زبردست!"],es:["¡Felicidades! Has completado el reto de ahorro de 365 días.","¡Genial!"],fr:["Félicitations ! Vous avez terminé le défi d’épargne de 365 jours.","Super !"],de:["Glückwunsch! Du hast die 365-Tage-Sparchallenge abgeschlossen.","Toll!"],zh:["恭喜！你已完成365天储蓄挑战。","太棒了！"],ja:["おめでとうございます！365日貯金チャレンジを達成しました。","すばらしい！"],ko:["축하합니다! 365일 저축 챌린지를 완료했습니다.","멋져요!"]};
-function showCelebration(){let msg=celebrationText[lang]||celebrationText.en;$("congratsMessage").textContent=msg[0];$("closeCelebrate").textContent=msg[1];$("congratsTotal").textContent="৳"+fmt(66795);$("celebrate").classList.add("show");launchFireworks();}
-function launchFireworks(){const colors=["#ffd34d","#ff6b6b","#65d6ff","#8be28b","#d6a4ff","#ffffff"];for(let burst=0;burst<7;burst++){setTimeout(()=>{let cx=12+Math.random()*76,cy=12+Math.random()*60;for(let i=0;i<24;i++){let a=Math.PI*2*i/24,dist=45+Math.random()*65;let dot=document.createElement("i");dot.className="firework";dot.style.left=cx+"vw";dot.style.top=cy+"vh";dot.style.background=colors[Math.floor(Math.random()*colors.length)];dot.style.setProperty("--dx",Math.cos(a)*dist+"px");dot.style.setProperty("--dy",Math.sin(a)*dist+"px");document.body.appendChild(dot);setTimeout(()=>dot.remove(),1450);}},burst*180);}}
-$("closeCelebrate").onclick=()=>$("celebrate").classList.remove("show");
-$("celebrate").addEventListener("click",e=>{if(e.target===$("celebrate"))$("celebrate").classList.remove("show");});
-$("language").value=lang;$("language").onchange=e=>{lang=e.target.value;localStorage.setItem("save365_lang",lang);t();};
-$("print").onclick=()=>{if(window.AndroidPrint&&typeof AndroidPrint.printPage==="function"){AndroidPrint.printPage();}else{window.print();}};$("how").onclick=()=>$("instructions").scrollIntoView({behavior:"smooth"});$("reset").onclick=()=>{if(confirm((words[lang]||words.en).confirm)){done.clear();localStorage.removeItem("save365_done");render();}};
-t();
-</script></body></html>
+if(!["bn","en","hi","ar","ur","es","fr","de","zh","ja","ko"].includes(lang)){
+lang="bn";
+}
+
+function loadDone(){
+try{
+const data=JSON.parse(localStorage.getItem("save365_done")||"[]");
+if(!Array.isArray(data))return new Set();
+return new Set(data.filter(n=>Number.isInteger(n)&&n>=1&&n<=365));
+}catch(error){
+return new Set();
+}
+}
+
+let done=loadDone();
+
+function fmt(n){
+const locale=lang==="bn"?"bn-BD":lang==="ar"?"ar":"en-US";
+return new Intl.NumberFormat(locale).format(n);
+}
+
+function saveData(){
+try{
+localStorage.setItem("save365_done",JSON.stringify([...done]));
+return true;
+}catch(error){
+alert("তথ্য সংরক্ষণ করা যায়নি। ফোনের স্টোরেজ পরীক্ষা করুন।");
+return false;
+}
+}
+
+function getWords(){
+if(words[lang])return words[lang];
+const g=generic[lang]||generic.en;
+return {
+...words.en,
+saved:g[0],boxes:g[1],goal:g[2],grid:g[3],
+hint:g[4],print:g[5],how:g[6],reset:g[7],
+rulesTitle:g[8],foot:g[9]
+};
+}
+
+function translate(){
+const w=getWords();
+$("brand").textContent=w.brand;
+$("title").textContent=w.title;
+$("subtitle").textContent=w.subtitle;
+$("kSaved").textContent=w.saved;
+$("kBoxes").textContent=w.boxes;
+$("kGoal").textContent=w.goal;
+$("gridTitle").textContent=w.grid;
+$("gridHint").textContent=w.hint;
+$("print").textContent=w.print;
+$("how").textContent=w.how;
+$("reset").textContent=w.reset;
+$("rulesTitle").textContent=w.rulesTitle;
+$("foot").textContent=w.foot;
+$("congratsTitle").textContent=lang==="bn"?"অভিনন্দন!":"CONGRATULATIONS!";
+document.documentElement.dir=["ar","ur"].includes(lang)?"rtl":"ltr";
+render();
+}
+
+function render(){
+const total=[...done].reduce((a,b)=>a+b,0);
+$("saved").textContent="৳"+fmt(total);
+$("boxes").textContent=fmt(done.size)+" / "+fmt(365);
+$("bar").style.width=(done.size/365*100)+"%";
+$("percent").textContent=fmt(Math.round(done.size/365*100))+"%";
+
+const grid=$("grid");
+grid.innerHTML="";
+
+for(let n=1;n<=365;n++){
+const b=document.createElement("button");
+const isDone=done.has(n);
+
+b.type="button";
+b.className="cell"+(isDone?" done":"");
+b.textContent=fmt(n);
+b.setAttribute("aria-label",n+(isDone?" completed":""));
+
+b.onclick=()=>{
+if(done.has(n)){
+const message=getWords().removeConfirm;
+if(!confirm(message))return;
+
+done.delete(n);
+saveData();
+render();
+return;
+}
+
+done.add(n);
+saveData();
+render();
+coinDrop();
+
+if(done.size===365){
+setTimeout(showCelebration,650);
+}
+};
+
+grid.appendChild(b);
+}
+}
+
+function coinDrop(){
+const hero=document.querySelector(".hero");
+const coin=document.createElement("span");
+coin.className="coin-flight";
+coin.textContent="🪙";
+hero.appendChild(coin);
+
+const bank=document.querySelector(".bank");
+bank.classList.remove("coin-glow");
+void bank.offsetWidth;
+bank.classList.add("coin-glow");
+
+setTimeout(()=>coin.remove(),1150);
+setTimeout(()=>bank.classList.remove("coin-glow"),900);
+}
+
+function showCelebration(){
+const msg=celebrationText[lang]||celebrationText.en;
+$("congratsMessage").textContent=msg[0];
+$("closeCelebrate").textContent=msg[1];
+$("congratsTotal").textContent="৳"+fmt(66795);
+$("celebrate").classList.add("show");
+launchFireworks();
+}
+
+function launchFireworks(){
+const colors=["#ffd34d","#ff6b6b","#65d6ff","#8be28b","#d6a4ff","#ffffff"];
+
+for(let burst=0;burst<7;burst++){
+setTimeout(()=>{
+const cx=12+Math.random()*76;
+const cy=12+Math.random()*60;
+
+for(let i=0;i<24;i++){
+const angle=Math.PI*2*i/24;
+const distance=45+Math.random()*65;
+const dot=document.createElement("i");
+
+dot.className="firework";
+dot.style.left=cx+"vw";
+dot.style.top=cy+"vh";
+dot.style.background=colors[Math.floor(Math.random()*colors.length)];
+dot.style.setProperty("--dx",Math.cos(angle)*distance+"px");
+dot.style.setProperty("--dy",Math.sin(angle)*distance+"px");
+
+document.body.appendChild(dot);
+setTimeout(()=>dot.remove(),1450);
+}
+},burst*180);
+}
+}
+
+// উদযাপন বন্ধ
+$("closeCelebrate").onclick=()=>{
+$("celebrate").classList.remove("show");
+};
+
+$("celebrate").addEventListener("click",e=>{
+if(e.target===$("celebrate")){
+$("celebrate").classList.remove("show");
+}
+});
+
+// ভাষা পরিবর্তন
+$("language").value=lang;
+$("language").onchange=e=>{
+lang=e.target.value;
+localStorage.setItem("save365_lang",lang);
+translate();
+};
+
+// সব সঞ্চয় রিসেট
+$("reset").onclick=()=>{
+const message=getWords().confirm;
+
+if(!confirm(message))return;
+
+done.clear();
+localStorage.removeItem("save365_done");
+$("celebrate").classList.remove("show");
+render();
+};
+
+// Android Print এবং Browser Print
+$("print").onclick=()=>{
+try{
+if(window.AndroidPrint&&typeof window.AndroidPrint.printPage==="function"){
+window.AndroidPrint.printPage();
+}else{
+window.print();
+}
+}catch(error){
+alert("প্রিন্ট চালু করা যায়নি। আবার চেষ্টা করুন।");
+}
+};
+
+// নিয়ম দেখুন
+$("how").onclick=()=>{
+$("instructions").scrollIntoView({behavior:"smooth"});
+};
+
+// অ্যাপ চালু
+translate();
+</script>
+</body>
+</html>
