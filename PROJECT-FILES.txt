@@ -1,0 +1,9 @@
+index.html -> app/src/main/assets/index.html
+MainActivity.java -> app/src/main/java/com/noapara/savings365/MainActivity.java
+AndroidManifest.xml -> app/src/main/AndroidManifest.xml
+app/build.gradle
+build.gradle
+settings.gradle
+gradle.properties
+.github/workflows/build-apk.yml
+README.md
