@@ -113,6 +113,4 @@ $("language").value=lang;$("language").onchange=e=>{lang=e.target.value;localSto
 const bankLogo=document.querySelector(".bank");
 let bankScrollTick=false;
 window.addEventListener("scroll",()=>{if(!bankScrollTick){window.requestAnimationFrame(()=>{const stuck=window.scrollY>180;bankLogo.classList.toggle("sticky-bank",stuck);document.querySelector(".hero").classList.toggle("bank-stuck",stuck);bankScrollTick=false;});bankScrollTick=true;}},{passive:true});
-$("print").onclick=()=>window.print();$("how").onclick=()=>$("instructions").scrollIntoView({behavior:"smooth"});$("reset").onclick=()=>{if(confirm((words[lang]||words.en).confirm)){done.clear();localStorage.removeItem("save365_done");render();}};
-t();
-</script></body></html>
+$("print").onclick=()=>{if(window.AndroidPrint){AndroidPrint.printPage();}else{window.print();}};
