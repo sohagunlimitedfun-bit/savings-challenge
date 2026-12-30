@@ -16,9 +16,7 @@ header{background:linear-gradient(135deg,#123b78,#2873c9);color:white;padding:22
 @keyframes bankAura{0%,100%{opacity:.55;scale:.88}50%{opacity:1;scale:1.12}}
 @keyframes bankOrbit{from{rotate:0deg}to{rotate:360deg}}
 .bank{position:relative;z-index:1;animation:bankFloat 3.6s ease-in-out infinite;transition:width .25s ease,filter .25s ease}
-.bank.sticky-bank{position:fixed;top:10px;right:12px;width:62px;min-width:62px;z-index:1000;padding:5px;border-radius:15px;background:#123b78ef;box-shadow:0 5px 18px #09234c55;animation:stickyBankIn .25s ease-out}
-@keyframes stickyBankIn{from{opacity:.5;transform:translateY(-12px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
-.hero.bank-stuck::before,.hero.bank-stuck::after{display:none}
+to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes bankFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .coin-flight{position:absolute;z-index:4;right:47px;top:50%;font-size:24px;line-height:1;pointer-events:none;animation:coinDrop 1.05s cubic-bezier(.22,.75,.3,1) forwards;filter:drop-shadow(0 2px 4px #6b4a0066)}
 @keyframes coinDrop{0%{opacity:0;transform:translate(34px,-95px) scale(.55) rotate(-25deg)}15%{opacity:1}70%{opacity:1;transform:translate(-5px,5px) scale(1.05) rotate(12deg)}88%{opacity:1;transform:translate(-5px,15px) scale(.7)}100%{opacity:0;transform:translate(-5px,18px) scale(.35)}}
@@ -61,7 +59,7 @@ h2{font-size:18px;margin:0}.hint{font-size:12px;color:var(--muted);margin-top:5p
 .cell.done{background:#dff7eb;border-color:#8ad8b3;color:#087443}.cell:focus-visible{outline:3px solid #7ab4ff}
 .instructions{line-height:1.75;color:#43536a;font-size:14px}.instructions ol{padding-left:22px;margin:8px 0}
 footer{text-align:center;color:#738096;font-size:12px;padding:10px}
-@media(max-width:560px){.bank.sticky-bank{width:54px;min-width:54px;top:8px;right:8px}.cards{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.cell{font-size:11px}.hero{align-items:flex-start}.bank{width:88px}}
+@media(max-width:560px){.cards{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.cell{font-size:11px}.hero{align-items:flex-start}.bank{width:88px}}
 @media print{.celebrate{display:none!important}.hero::before,.hero::after{display:none}body{background:white}header{border-radius:0;padding:12px;color:#123b78;background:white;border-bottom:2px solid #123b78}.sub,.lang,.actions,.instructions-panel,.hint{display:none!important}main{margin:8px auto;padding:0}.cards{display:none}.panel{border:0;padding:0}.grid{grid-template-columns:repeat(15,1fr);gap:4px}.cell{aspect-ratio:1;border:1px solid #777;border-radius:3px;color:#111;background:white!important;font-size:9px}.cell.done{background:#dff7eb!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}h1{font-size:20px}}
 </style></head>
 <body>
@@ -110,7 +108,6 @@ function launchFireworks(){const colors=["#ffd34d","#ff6b6b","#65d6ff","#8be28b"
 $("closeCelebrate").onclick=()=>$("celebrate").classList.remove("show");
 $("celebrate").addEventListener("click",e=>{if(e.target===$("celebrate"))$("celebrate").classList.remove("show");});
 $("language").value=lang;$("language").onchange=e=>{lang=e.target.value;localStorage.setItem("save365_lang",lang);t();};
-const bankLogo=document.querySelector(".bank");
-let bankScrollTick=false;
-window.addEventListener("scroll",()=>{if(!bankScrollTick){window.requestAnimationFrame(()=>{const stuck=window.scrollY>180;bankLogo.classList.toggle("sticky-bank",stuck);document.querySelector(".hero").classList.toggle("bank-stuck",stuck);bankScrollTick=false;});bankScrollTick=true;}},{passive:true});
-$("print").onclick=()=>{if(window.AndroidPrint){AndroidPrint.printPage();}else{window.print();}};
+$("print").onclick=()=>{if(window.AndroidPrint&&typeof AndroidPrint.printPage==="function"){AndroidPrint.printPage();}else{window.print();}};$("how").onclick=()=>$("instructions").scrollIntoView({behavior:"smooth"});$("reset").onclick=()=>{if(confirm((words[lang]||words.en).confirm)){done.clear();localStorage.removeItem("save365_done");render();}};
+t();
+</script></body></html>
