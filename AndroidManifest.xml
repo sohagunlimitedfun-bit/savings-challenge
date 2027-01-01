@@ -5,7 +5,7 @@
         android:icon="@mipmap/ic_launcher"
 android:roundIcon="@mipmap/ic_launcher_round"
         android:allowBackup="true"
-        android:label="365 Days Savings Challenge"
+        android:label="৩৬৫ দিনের সঞ্চয় চ্যালেঞ্জ"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:usesCleartextTraffic="true">
 
